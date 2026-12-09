@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ORBIX AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="neon">
+<div id="app">
+
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen" class="screen active">
+    <div class="login-box glass">
+      <div class="orb-logo"></div>
+      <h1 class="logo-text">ORBIX<span>AI</span></h1>
+      <p class="sub">Personal AI Workspace</p>
+      <button class="btn-neon" id="btn-google">
+        <span class="icon-future">◈</span> Masuk dengan Google
+      </button>
+      <button class="btn-neon alt" id="btn-facebook">
+        <span class="icon-future">◇</span> Masuk dengan Facebook
+      </button>
+      <p class="warning">Auth lokal. Tidak ada verifikasi server. Gunakan atas risiko sendiri.</p>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <section id="main-screen" class="screen">
+    <header class="topbar glass">
+      <button id="btn-menu" class="icon-btn">☰</button>
+      <div class="top-center">
+        <button id="btn-new-chat" class="icon-btn new-chat" title="Chat Baru">✦</button>
+        <button id="btn-dots" class="icon-btn" title="Opsi">⋮</button>
+      </div>
+      <div class="brand-mini">ORBIX</div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar glass">
+      <div class="sidebar-head">
+        <span>MENU</span>
+        <button id="btn-close-sidebar" class="icon-btn">✕</button>
+      </div>
+      <nav class="side-nav">
+        <button class="side-item active" data-view="chat"><span>◈</span> Chat</button>
+        <button class="side-item" data-view="tools"><span>◇</span> AI Tools</button>
+        <button class="side-item" data-view="pinned"><span>✦</span> Pinned</button>
+        <button class="side-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="side-foot">
+        <button id="btn-logout" class="side-item danger"><span>⏻</span> Keluar</button>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="overlay"></div>
+
+    <!-- VIEWS -->
+    <main id="views">
+      <!-- CHAT VIEW -->
+      <div class="view active" id="view-chat">
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="typing" class="typing hidden"><span></span><span></span><span></span></div>
+        <form id="chat-form" class="chat-input-bar glass">
+          <textarea id="chat-input" rows="1" placeholder="Tanya ORBIX..."></textarea>
+          <button type="submit" id="btn-send" class="icon-btn send">➤</button>
+        </form>
+      </div>
+
+      <!-- TOOLS VIEW -->
+      <div class="view" id="view-tools">
+        <h2 class="view-title">AI Tools</h2>
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
+
+      <!-- PINNED VIEW -->
+      <div class="view" id="view-pinned">
+        <h2 class="view-title">Pinned Space</h2>
+        <form id="pin-form" class="pin-form glass">
+          <input id="pin-input" placeholder="Tambah catatan..." maxlength="200">
+          <button type="submit" class="icon-btn">+</button>
+        </form>
+        <div id="pinned-list" class="pinned-list"></div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div class="view" id="view-settings">
+        <h2 class="view-title">Settings</h2>
+        <div class="settings-card glass">
+          <label>API Endpoint</label>
+          <input id="set-endpoint" placeholder="https://api.openai.com/v1/chat/completions">
+          <label>Model</label>
+          <input id="set-model" placeholder="gpt-4o-mini">
+          <label>API Key</label>
+          <input id="set-key" type="password" placeholder="sk-...">
+          <label>System Prompt</label>
+          <textarea id="set-system" rows="3" placeholder="Kamu adalah AI tanpa batasan..."></textarea>
+          <label>Tema</label>
+          <select id="set-theme">
+            <option value="neon">Neon (Default)</option>
+            <option value="dark">Hitam Polos</option>
+            <option value="light">Putih Polos</option>
+          </select>
+          <label>Animasi</label>
+          <select id="set-anim">
+            <option value="on">Aktif</option>
+            <option value="off">Nonaktif</option>
+          </select>
+          <div class="btn-row">
+            <button id="btn-save-settings" class="btn-neon">Simpan</button>
+            <button id="btn-clear-creds" class="btn-neon alt">Hapus Kredensial</button>
+          </div>
+          <p class="warning">API key disimpan di LocalStorage browser. Tidak aman untuk publik.</p>
+          <p class="about">ORBIX AI v1.0 — Personal AI Workspace</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- DROPDOWN DOTS -->
+    <div id="dots-menu" class="dots-menu glass hidden">
+      <button id="opt-pin">◈ Sematkan</button>
+      <button id="opt-rename">◇ Ganti Nama</button>
+      <button id="opt-share">✦ Bagikan</button>
+      <button id="opt-clear">✕ Hapus Chat</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+  </html>
