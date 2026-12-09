@@ -1,0 +1,6 @@
+{
+  "appId": "com.orbix.ai",
+  "appName": "ORBIX AI",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
